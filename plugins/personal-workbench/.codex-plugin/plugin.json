@@ -1,0 +1,16 @@
+{
+  "name": "personal-workbench",
+  "version": "1.14.0",
+  "description": "个人工作台，支持 GitHub、GitCode、GPU、NPU、专线，以及让 AI 为单个服务选择网络出口。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Personal Workbench",
+    "shortDescription": "打开个人工作台或让 AI 按需选择网络出口",
+    "defaultPrompt": [
+      "打开 Personal Workbench",
+      "查看 Personal Workbench 当前可用的网络出口"
+    ]
+  },
+  "mcpServers": "./.codex-plugin/network.mcp.json"
+}
+

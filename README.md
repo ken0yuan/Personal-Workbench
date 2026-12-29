@@ -1,22 +1,59 @@
-# 个人工作台 · GitPulse
+# Personal Workbench 1.14.0
 
-在 Windows 上调用 GitPulse，弹出本地 PR、Issue 和网络连接工作台。运行需要 Python 3.10+、PySide6 和已登录的 GitHub CLI 或 GitCode CLI。只用一个平台也能工作。
+在一个 Windows 窗口里分开跟进 GitCode 和 GitHub 的 PR、Issue、待评审任务和 @我的消息。点开单条 AI 总结可查看结论、下一步和评审意见。设备与网络页可查看 GPU、NPU 资源并管理公司外网和服务器专线。
 
-## 快速开始
+<!-- repo:start -->
+**[下载 Windows x64 安装包](https://github.com/ken0yuan/Personal-Workbench/releases/download/v1.14.0/Personal-Workbench-Setup-1.14.0-x64.exe)** · [版本说明和校验文件](https://github.com/ken0yuan/Personal-Workbench/releases/tag/v1.14.0) · [从源码构建与验证](packaging/windows/BUILD.md)
 
-1. [下载 GitPulse 1.10.0 Windows x64 压缩包](https://github.com/ken0yuan/GitPulse/releases/download/v1.10.0/GitPulse-Windows.zip)，解压后进入 GitPulse 文件夹。也可以直接克隆本仓库。
-2. 在本机 Python 环境中运行 `python -m pip install PySide6 psutil pywin32 asyncssh`。登录要使用的 GitHub CLI 或 GitCode CLI。
-3. 双击 `打开工作台.cmd`。如需在 Codex 或 Claude Code 里调用，再运行 `安装插件.cmd`，按照提示选择客户端并重启。
+登录有仓库访问权限的 GitHub 账号，下载上面的 EXE。安装程序未签名，运行前可用 PowerShell 的 `Get-FileHash .\Personal-Workbench-Setup-1.14.0-x64.exe` 与发布页的 `.sha256` 文件核对。GitHub 自动生成的 Source code 压缩包用于开发，里面没有可直接运行的工作台。
 
-[工作台源码](plugins/gitpulse/skills/gitpulse) · [网络接口](plugins/gitpulse/NETWORK.md) · [公司外网引擎源码](plugins/gitpulse/company-engine/source) · [引擎构建说明](plugins/gitpulse/company-engine/README.md)
+Windows x64 需要 WebView2 运行时。安装包里有工作台所需的 Python 和图形组件，使用者无需安装开发环境。可先单独使用工作台，随后接入任一客户端。
+
+| 想做什么 | 操作 |
+| --- | --- |
+| 只看工作台 | 安装后双击 `PersonalWorkbench.exe`，按向导连接所用的平台。网络配置可跳过。 |
+| 接入 Codex | 已有 Codex CLI 可直接选中。使用 npm 安装时运行 `npm install -g @openai/codex`，再用 `PersonalWorkbench.Plugins.exe` 接入并重启客户端。 |
+| 接入 Claude Code | 已有 Claude Code CLI 可直接选中。使用 npm 安装时运行 `npm install -g @anthropic-ai/claude-code`，再用 `PersonalWorkbench.Plugins.exe` 接入并重启客户端。 |
+
+两个客户端的登录由各自管理。用同一目录接入后，两个入口共享工作台。使用源码时请先[完成构建](packaging/windows/BUILD.md)，再运行 `dist\Personal-Workbench\PersonalWorkbench.Plugins.exe`。直接注册仓库根目录会缺少编译出的启动器和本机路径。
+
+开发入口包括[工作台与新手引导](plugins/personal-workbench/skills/personal-workbench/)、[安装器和 WebView2 窗口](packaging/windows/)、[网络工具](plugins/personal-workbench/NETWORK.md)及[公司外网引擎源码](plugins/personal-workbench/company-engine/source/)。运行环境的来源见[组件清单](packaging/windows/SOURCES.txt)。
+
+<!-- repo:end -->
+## 从 GitPulse 升级
+
+请先退出旧窗口，再将新版安装到新目录并勾选所用客户端。新插件名为 `personal-workbench`，来源为 `personal-workbench-local`。安装程序保留旧插件和文件，确认新版可用后可自行从客户端移除旧插件。
+
+新版沿用原有的 CLI 路径、Windows 凭据、网关、服务器和容器配置。旧版数据目录仍使用 `%LOCALAPPDATA%\GitPulse` 和 `~/.ssh/gitpulse`，请勿改名或删除。安装包不包含你的个人配置。
+
+## 第一次使用
+
+1. 在 Windows x64 上运行安装程序，选择 Codex、Claude Code 或两者。安装器先查找本机客户端命令行。选择的客户端会安装或更新 Personal Workbench，两个入口共用一个工作台。未找到客户端时可以先安装工作台，补好 CLI 后在安装目录运行 PersonalWorkbench.Plugins.exe。
+2. 重启对应客户端，在新对话中输入 Codex 的 `$personal-workbench` 或 Claude Code 的 `/personal-workbench:personal-workbench`。这会打开独立窗口。可直接说「打开 Personal Workbench」。再次调用会唤起已打开的工作台。仅查询网络工具不会打开主窗口。也可以双击安装目录的 PersonalWorkbench.exe。想先体验示例，可在浏览器打开「体验新手引导.html」。
+3. 依次连接 GitCode 和 GitHub。工作台会检查已选路径、当前系统中的命令行工具、可复用的旧版程序和个人下载目录。已有工具优先使用，未找到时可点「选择本机程序」或「下载并使用」。授权后自动复查账号，只需一个平台时可跳过另一个。
+4. 在「网络与网关」按需添加公司外网或服务器专线。FlClash 可直接跳过。要使用时点「选择程序」或「确认程序」，在弹窗中确认检测到的路径，也可以点「浏览」选择本机的 FlClash.exe。点「使用此程序」才会保存路径。取消和跳过都会保留原有程序路径，不会启动程序或修改代理。
+5. 在「检查设置」检查账号和网关。两个账号都验证后可以选先看哪个平台。点「去连接网络」后，在网络连接页选择线路并完成验证。已保存的配置仍需实际连接才能验证网络。
+
+中途关闭会保留当前步骤。点「稍后设置」后，从左下角的「继续设置」恢复。已有工作台配置的用户可随时点左侧「设置向导」。升级前请先退出旧版窗口，否则再次启动可能唤起原来的版本。
+
+## 遇到问题
+
+- **没有找到 WebView2**　独立窗口使用 Windows 的 Microsoft Edge WebView2 运行时。若安装提示缺少组件，请使用[微软官方下载页](https://developer.microsoft.com/microsoft-edge/webview2/#download)的 Evergreen 版本，安装后重新调用。安装器不会自动修改系统组件。
+- **客户端没有识别插件**　检查对应的 CLI 是否可用，在安装目录运行 PersonalWorkbench.Plugins.exe 重新接入。保留安装目录。如果同名插件源已损坏或包含其他插件，安装器将保留该来源。请先在客户端检查 `personal-workbench-local`。
+
+- **找不到命令行工具**　可手动选用 gh.exe、gc.exe 或 gitcode.exe，或在安装后点「重新检测」。点「下载并使用」会先复查本机，再按需从官方发布页下载 Windows x64 版本。可随时取消。工作台校验压缩包、程序摘要与版本号，检测失败不会启用。程序保存在当前用户的 %LOCALAPPDATA%\GitPulse\Tools，不修改系统 PATH。
+- **账号已验证，部分数据未同步**　先核对账号能否访问对应仓库、通知及评论。若返回 403，检查授权范围后重新登录。网络受限时可以先点左侧「网络与网关」配置连接。
+- **网关怎么填**　填公司或专线提供的域名或 IPv4 地址，非默认端口需一并填写。公司外网可用「选用已有」带入本机旧版的网关地址。服务器专线还需目标服务器的内网 IP。连接专线需要另装 UniVPN Desktop 2。
+- **可选组件**　FlClash、UniVPN Desktop 2、OpenSSH、Codex 和 Claude Code 均不随包安装。单独查看工作项不需要配置这些功能。安装程序不修改系统 PATH 或账号。仅为所选客户端接入 Personal Workbench。
+- **卸载工作台**　先断开本版发起的连接并退出程序。若另装了客户端插件，先从对应客户端移除。可以删除本版专用目录和手动创建的快捷方式。已保存的账户、Windows 凭据、网关配置不会随目录一起移除，需要清除时请在删除前通过对应设置处理。
 
 ## 网络连接
 
-工作台 1.10.0 适用于 Windows x64。网络页面需要 psutil，保存 VPN 登录需要 pywin32。网关登录信息存放在当前用户的 Windows 凭据管理器，表单、密码和验证码不交给网页或 AI。连接时会请求 Windows 管理员授权。只对可信安装目录中的 GitPulse.Login.exe 授权，并保持同一 Windows 账户。登录组件和公司外网引擎未签名。
+工作台 1.14.0 适用于 Windows x64。网络页面需要 psutil，保存 VPN 登录需要 pywin32。网关登录信息存放在当前用户的 Windows 凭据管理器，表单、密码和验证码不交给网页或 AI。连接时会请求 Windows 管理员授权。只对可信安装目录中的 PersonalWorkbench.Login.exe 授权，并保持同一 Windows 账户。登录组件和公司外网引擎未签名。
 
 ### 网络出口
 
-「设备与网络 → 网络出口」显示直连、公司外网和 FlClash。点「复制调用说明」可让 AI 为指定服务临时选择出口。不会预设服务清单、改动发信脚本或保存每次的选择。详见[接口说明](plugins/gitpulse/NETWORK.md)。
+「设备与网络 → 网络出口」显示直连、公司外网和 FlClash。点「复制调用说明」可让 AI 为指定服务临时选择出口。不会预设服务清单、改动发信脚本或保存每次的选择。详见[接口说明](plugins/personal-workbench/NETWORK.md)。
 
 ### 公司外网
 
@@ -58,13 +95,13 @@ AutoDL 公网实例单独展示。历史型号只供辨认。地址、网卡和�
 4. 工作台会使用 Windows OpenSSH 和新密钥验证后才将别名写到 ~/.ssh/config。随后点「复制命令」，在自己的终端中执行 ssh 别名 即可。该入口不提供 VS Code 所需的端口转发，也不保证 SFTP 可用。普通管理入口和已有密钥的权限保持原状。
 5. 本机 ~/.ssh/gitpulse 下保存每个入口的独立密钥、固定的宿主机公钥和连接记录，目录只向当前 Windows 用户授权。专用密钥不设置口令以便免密使用，切勿分享。需要停用时点「撤销」并重新进行管理认证。撤销不强制踢掉当前会话。若安装失败会尝试回滚，遇到网络中断出现「待核对」记录，请恢复网络后点「撤销」。
 
-此功能依赖 Windows OpenSSH、pywin32、asyncssh（本机测试版本 2.21.1）。宿主机需要 Linux、Python 3、支持 restrict 的 OpenSSH 和本机 Docker Engine，管理账号须能直接访问 /var/run/docker.sock。容器必须已运行，不能通过一个已被限制到容器的入口配置宿主机。发现特权模式、共享宿主机 PID/IPC、敏感挂载或部分高风险权限会拒绝配置。SSH 强制命令只限制这把公钥的入口，不能防止容器内程序通过已有共享目录、网络和其他权限访问宿主机资源。请使用已经隔离、权限合适的容器。
+此功能依赖 Windows OpenSSH、pywin32、asyncssh（完整安装包包含 2.25.0）。宿主机需要 Linux、Python 3、支持 restrict 的 OpenSSH 和本机 Docker Engine，管理账号须能直接访问 /var/run/docker.sock。容器必须已运行，不能通过一个已被限制到容器的入口配置宿主机。发现特权模式、共享宿主机 PID/IPC、敏感挂载或部分高风险权限会拒绝配置。SSH 强制命令只限制这把公钥的入口，不能防止容器内程序通过已有共享目录、网络和其他权限访问宿主机资源。请使用已经隔离、权限合适的容器。
 
 ## 启动与登录
 
-- 直接双击根目录的「打开工作台.cmd」。再次打开会唤起同一窗口。最小化后继续轮询，关闭后退出。
-- 需要在 AI 客户端中使用时，保留解压后的文件夹，运行「安装插件.cmd」，选择 Codex、Claude Code 或两者。本机安装脚本使用 npm 版 codex.cmd、claude.cmd。重启客户端并在新对话中调用 Codex 的 $gitpulse 或 Claude Code 的 /gitpulse:gitpulse。客户端可能要求确认本地窗口启动。已安装的插件使用自己的缓存，更新源码后需要重新安装。
-- 「账号与 CLI」显示当前账号和路径。可选择已有的 gh.exe、gc.exe、gitcode.exe，也可以使用附带的 GitCode CLI。网页登录成功后点「检测连接」。如果浏览器登录不可用，在终端中运行 gh auth login 或从本包的 plugins/gitpulse/tools 目录运行 .\gc.exe auth login，按 CLI 提示操作，无需向聊天发送令牌。
+- 客户端通过 MCP 工具 `open_personal_workbench` 启动工作台。插件只缓存轻量入口，共享目录 core 保存 UI、Python 和本机表单等运行组件。即使不在客户端中，也可双击 PersonalWorkbench.exe。最小化后继续轮询，关闭后退出。
+- 页面通过本机 WebView2 显示。插件使用标准输入输出和本机窗口消息传递，无需为界面开放 TCP 端口。网络工具的临时代理独立管理。
+- 「账号与 CLI」显示当前账号和路径。可选择本机 gh.exe、gc.exe 或 gitcode.exe，也可点「获取 CLI」进入设置向导。网页登录完成后会自动检查账号。若无法登录，请检查网络和平台授权，不要把令牌发到聊天里。
 - 登录由各 CLI 管理。工作台通过 QSettings 持久保存上次打开的平台及手动选择的程序路径，运行时只在内存缓存数据。仅选择可信的官方可执行文件。
 
 ## 单条 AI 总结
@@ -73,7 +110,7 @@ AutoDL 公网实例单独展示。历史型号只供辨认。地址、网卡和�
 - 默认使用 Codex。在「账号与 CLI」下方切换默认 AI，也能在弹窗底部切换后点「重新总结」。需要本机已登录的 Codex CLI 或 Claude Code CLI，使用其服务和额度。支持 Windows 的原生或 npm 安装，已在本机测试。工作台分别启动临时的只读 Codex 或关闭工具的 Claude Code。不会切换到另一家服务自动重试。
 - 只有点击总结时才会将所选记录的标题、用户名、正文节选、可读取的讨论和评审节选、文件名、你补充的意见等发送给所选 AI 服务。请只处理允许发送给对应服务的内容。无后台批量总结。总结不会发送回复、修改仓库或自动完成任务。关闭弹窗会尝试停止生成，已发送的材料无法撤回。
 - 正文最多约 5200 字，每类讨论读取首批最多 100 条，共选取最多 14 条，每条约 1000 字，优先保留目标评论、直接提及和近期意见。变更文件只列前 20 个文件名，未读取代码差异。讨论串会附带最后 4 条回复和可用的解决状态。总结会对照同仓已加载、正文明确引用该 Issue 链接的最近 3 个本人 PR。
-- 结果仅在工作台内存中复用，最多缓存 60 条，每条最多 10 分钟。读取失败的不完整结果不会缓存。内容变化未反映到列表时点「重新总结」。自填评论的结果不缓存。默认 AI 的名称只存储在此工作台的本地浏览器配置中。
+- 结果仅在工作台内存中复用，最多缓存 60 条，每条最多 10 分钟。读取失败的不完整结果不会缓存。内容变化未反映到列表时点「重新总结」。自填评论的结果不缓存。默认 AI 名称保存在工作台自己的 WebView2 配置中。首次从 Qt WebEngine 版本切换时，若原先选用 Claude Code，需重新选择一次。
 
 ## GitCode 评论读取
 
@@ -93,4 +130,7 @@ PR 和 Issue 卡片统计当前平台、仓库中由本人创建的记录，包�
 
 ## 组件
 
-个人工作台复用已有 AI LOOP Studio V4 的图标和卡片样式。Windows 便携版 GitCode CLI 来自 [官方镜像 v0.19.0](https://github.com/atomgit-cli/cli/releases/tag/v0.19.0)，附带原始 MIT 许可，压缩包 SHA256 为 3BCB1AD0F44299AEDEED994BFA3985A268B40FEB11BD77CBC07D5F8106CE7BF9。
+GitCode CLI 和 GitHub CLI 均按需下载。工作台只在你主动点击下载时获取 [GitCode CLI 0.19.0](https://github.com/atomgit-cli/cli/releases/tag/v0.19.0) 或 [GitHub CLI 2.108.0](https://github.com/cli/cli/releases/tag/v2.108.0)。许可文件与下载程序存放在同一目录。
+
+
+图形运行环境的组件来源见 core/runtime/SOURCES.txt。安装器、工作台和网络登录组件为未签名的 Windows 构建。

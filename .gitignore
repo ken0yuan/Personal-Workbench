@@ -38,4 +38,17 @@ Thumbs.db
 
 # Keep the corresponding source archive for the packaged engine
 *.zip
-!plugins/gitpulse/company-engine/source.zip
+!plugins/personal-workbench/company-engine/source.zip
+
+# Local Windows builds and per-installation links
+/.build/
+/dist/
+*.obj
+*.lib
+*.exp
+*.pdb
+*.whl
+*.nupkg
+*.7z
+Personal-Workbench-Setup-*.exe
+core.path

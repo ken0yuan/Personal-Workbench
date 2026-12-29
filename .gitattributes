@@ -1,6 +1,6 @@
 # Preserve the packaged file bytes, including Windows launchers.
-* -text
+* -text whitespace=cr-at-eol
 *.exe binary
 *.dll binary
 *.zip binary
-plugins/gitpulse/tools/** linguist-vendored
+*.ico binary

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "personal-workbench-network": {
+      "type": "stdio",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        ".\\skills\\personal-workbench\\network.cmd",
+        "serve"
+      ],
+      "cwd": "./"
+    }
+  }
+}

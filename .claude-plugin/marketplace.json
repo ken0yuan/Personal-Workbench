@@ -1,14 +1,14 @@
 {
-  "name": "gitpulse-local",
+  "name": "personal-workbench-local",
   "owner": {
-    "name": "GitPulse"
+    "name": "Personal Workbench"
   },
   "plugins": [
     {
-      "name": "gitpulse",
-      "version": "1.10.0",
+      "name": "personal-workbench",
+      "version": "1.14.0",
       "description": "个人工作台，支持 GitHub、GitCode、GPU、NPU、专线，以及让 AI 为单个服务选择网络出口。",
-      "source": "./plugins/gitpulse"
+      "source": "./plugins/personal-workbench"
     }
   ]
 }

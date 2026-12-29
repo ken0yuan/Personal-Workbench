@@ -1,11 +1,11 @@
 {
-  "name": "gitpulse-local",
+  "name": "personal-workbench-local",
   "plugins": [
     {
-      "name": "gitpulse",
+      "name": "personal-workbench",
       "source": {
         "source": "local",
-        "path": "./plugins/gitpulse"
+        "path": "./plugins/personal-workbench"
       },
       "policy": {
         "installation": "AVAILABLE",
