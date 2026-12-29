@@ -1,0 +1,6 @@
+{
+  "name": "gitpulse",
+  "version": "1.10.0",
+  "description": "个人工作台，支持 GitHub、GitCode、GPU、NPU、专线，以及让 AI 为单个服务选择网络出口。"
+}
+

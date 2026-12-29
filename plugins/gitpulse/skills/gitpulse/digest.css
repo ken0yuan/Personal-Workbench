@@ -1,0 +1,32 @@
+.ask{font-size:12px;font-weight:600;border:1px solid #dfe7fc;background:#f5f8ff;color:#265ac8;gap:5px;padding:5px 9px;white-space:nowrap}
+.ask span{color:#5d60ec;font-size:15px;line-height:1}
+.ask:hover{background:#e6edff;border-color:#b6cdff}
+#digest{width:min(690px,89vw);max-height:89vh;border:none;border-radius:16px;color:var(--ink);padding:0;box-shadow:0 20px 80px #0916323d}
+#digest[open]{display:flex;flex-direction:column}
+#digest::backdrop{background:#14284660}
+.dTop,.dFoot,.pending,#digest b{display:flex;align-items:center;gap:9px}
+.dTop,.dFoot{padding:13px 24px;flex:none}
+.dTop{border-bottom:var(--line);font-size:16px}
+.dFoot{border-top:var(--line)}
+.dTop .spark{background:linear-gradient(130deg,#257bff,#6654ed);display:grid;place-items:center;color:white;border-radius:9px;width:29px;height:29px}
+#dSource,#dMeta{color:var(--muted);font-size:12px}
+#dMeta{white-space:pre-wrap}
+#dClose{margin-left:auto;color:var(--muted);font-size:14px}
+#dLink{padding-left:0}
+.dBody{padding:20px 26px;overflow:auto;overflow-wrap:anywhere}
+.dBody h2{font-size:19px;line-height:1.5;margin:5px 0 15px}
+#dNotice:not(:empty),.dError{padding:9px 13px;margin:0 0 12px;color:#8b590c;background:#fff8e6;font-size:12px;border-radius:7px}
+#digest article{padding:11px 0}
+#digest article b{font-size:14px}
+#digest article svg{color:#3065cc}
+#digest article.action{background:#f1f6ff;padding:13px 16px;border-radius:9px;margin:5px 0}
+.action b{color:#164fbd}
+#digest p{margin:6px 0 0;white-space:pre-wrap;line-height:1.78}
+#digest details{border-top:var(--line);margin-top:8px}
+#digest summary{cursor:pointer;color:#436083;padding:10px 0 3px;font-size:13px}
+#dText{font-size:13px;color:#39516c}
+#dExtra{resize:vertical;width:100%;margin-top:8px;border:var(--line);border-radius:7px;padding:10px;font:inherit}
+#digest :disabled{opacity:.5;cursor:default}
+.pending{padding:30px 0;color:#546582}
+.pending span{border:2px solid #dae6fe;border-top-color:#235de8;border-radius:50%;width:17px;height:17px;animation:rotate .85s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}

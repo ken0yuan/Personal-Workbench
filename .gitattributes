@@ -1,0 +1,6 @@
+# Preserve the packaged file bytes, including Windows launchers.
+* -text
+*.exe binary
+*.dll binary
+*.zip binary
+plugins/gitpulse/tools/** linguist-vendored

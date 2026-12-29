@@ -1,0 +1,113 @@
+.netHeading{margin-bottom:20px}
+@media(max-width:1090px){#nav button{font-size:13px;gap:8px;padding-inline:9px}}
+.netHeading small{margin-left:auto;margin-right:9px}
+.netHeading button,#network button{font-size:13px;font-weight:600}
+.netHeading button:disabled,#network button:disabled{opacity:.6;cursor:default}
+.netGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.netGrid article,.netServers{border:var(--line);border-radius:12px;background:white;box-shadow:0 2px 5px #213d6006}
+.netGrid article{padding:18px 20px 10px;min-width:0}
+.netTitle,.netLine,.netFoot,.netHost,.netSub,.netHint{display:flex;align-items:center;gap:10px}
+.netTitle{font-size:17px;font-weight:650;margin-bottom:15px}
+.netIcon{display:grid;place-items:center;width:34px;height:34px;background:#edf4ff;color:var(--blue);border-radius:9px}
+.netIcon.teal{background:#e6f7f3;color:#107962}
+.netStatus{display:inline-flex;align-items:center;gap:6px;color:#6b7688;font-size:13px;font-weight:500}
+.netStatus::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.netTitle .netStatus,.netFoot button,.netSub button{margin-left:auto}
+.netStatus.ready,.netResult{color:#087958}
+.netResult{font-size:13px;white-space:nowrap}
+.netResult.failed{color:#b04a29}
+.netLine{min-height:33px;font-size:13px;overflow-wrap:anywhere}
+.netLine span{flex:none;min-width:77px;color:var(--muted)}
+#network code{font:13px Consolas,monospace}
+.netLine button[role=switch]{display:block;padding:3px;width:32px;height:18px;border-radius:12px;background:#a2aec1}
+.netLine button[role=switch]::after{content:"";display:block;background:white;width:12px;height:12px;border-radius:50%}
+.netLine button[aria-checked=true]{background:var(--blue)}
+.netLine button[aria-checked=true]::after{margin-left:auto}
+.netFoot{border-top:var(--line);margin-top:15px;padding-top:7px}
+.netFoot button,.netSub button{margin-right:-9px}
+.netSub{margin:21px 0 10px;font-size:16px}
+#network small,.netHeading small,.netHint{font-size:12px;color:var(--muted)}
+.netRow{display:grid;grid-template-columns:1fr 1fr 1.65fr auto;align-items:center;gap:12px;padding:17px 20px}
+.netRow+.netRow{border-top:var(--line)}
+.netRow small{display:block;margin-top:3px}
+.netHost{gap:16px;flex-wrap:wrap;min-height:27px}
+.netHost code{min-width:100px}
+.netHint{margin:14px 0}
+.netNote{padding:10px 14px;color:#31537f;background:#eff6ff;border-radius:8px;margin-bottom:15px}
+@media(max-width:1040px){
+ .netGrid{gap:12px}
+ .netGrid article{padding:14px 14px 8px}
+ .netRow{padding:13px 14px;gap:8px}
+ .netLine span{min-width:66px}
+}
+
+.netSub button{margin-right:0}
+.netTools{display:flex;align-items:center;justify-content:flex-end;gap:3px}
+.netTools button{white-space:nowrap;padding:6px 9px}
+.netRow>div{min-width:0;overflow-wrap:anywhere}
+.netHost span{font-size:12px;color:var(--muted)}
+.netHost{gap:6px}
+.netFoot span:has(button){margin-left:auto}
+.netFoot span+button{margin-left:0}
+#lineModal{color:var(--ink);padding:0;border:none;border-radius:16px;width:min(754px,93vw);max-height:94vh;box-shadow:0 22px 80px #091c3b40}
+#lineModal::backdrop{background:#11274755}
+#lineModal form{display:flex;flex-direction:column;max-height:92vh}
+
+.nTitle,.nActions{display:flex;gap:10px;align-items:center;padding:16px 22px}
+.nTitle{font-size:17px;font-weight:600;border-bottom:var(--line)}
+.nActions{justify-content:flex-end}
+.nBody{padding:18px 22px}
+#lineModal{width:min(460px,93vw)}
+.netFoot{flex-wrap:wrap;gap:6px}
+.netFoot button{white-space:nowrap}
+.companyPanel .netTitle{margin-bottom:9px}
+.companyPanel .netTitle button,.companyEntry .netStatus{margin-left:auto;flex:none}
+.companyEntry+.companyEntry{padding-top:10px;border-top:var(--line);margin-top:10px}
+.companyEntry .netTools{margin-top:7px;justify-content:flex-end;flex-wrap:wrap;max-width:none}
+.companyEntry code{color:var(--muted);overflow-wrap:anywhere}
+.companyExisting,.companyEmpty{color:var(--muted);font-size:13px;line-height:1.75}
+.companyExisting{border-top:var(--line);margin-top:11px;padding:10px 0 2px;color:#946127}
+.companyExisting .netResult{margin-right:8px}
+.netNote{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.sshEmpty{padding:19px 20px;color:var(--muted);font-size:13px}
+.sshEntry{grid-template-columns:1fr 1.15fr 1fr auto}
+.sshEntry .netStatus{font-size:12px}
+@media(max-width:1180px){.netRow>.netTools{max-width:160px;flex-wrap:wrap;justify-content:flex-end}}
+
+.sshEntry code{overflow-wrap:anywhere}
+.sshEntry .netStatus{white-space:nowrap}
+
+.pathPage{padding-bottom:18px}
+.pathIntro,.pathGuide,.exitDetail{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pathIntro{margin:0 0 13px;color:#45607e;font-size:13px}
+.pathIntro>b{color:var(--ink);font-size:15px;font-weight:600}
+.exitCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.exitCard,.pathMatrix{border:var(--line);border-radius:12px;background:white;overflow:hidden}
+.exitCard{padding:17px 18px}
+.exitCard .netTitle{margin-bottom:11px;gap:6px;font-size:16px}
+.exitCard .netTitle b{font-weight:650}
+.exitCard .exitID{display:inline-block;color:#185dc2;background:#edf4ff;font:600 13px Consolas,monospace;border-radius:6px;padding:5px 9px}
+.exitDetail{color:var(--muted);margin-top:13px;font-size:13px;min-width:0;flex-wrap:wrap;gap:5px}
+.exitDetail span{max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.pathGuide{background:#f5f8fe;border-radius:12px;padding:14px 19px;margin:16px 0}
+.pathGuide p,.pathHelp{font-size:13px;line-height:1.7;margin:3px 0;color:#516885}
+.pathGuide button{flex:none;background:white}
+.pathHelp{margin-top:10px}
+.pathAlert{border:1px solid #f2d6a0;padding:10px 14px;margin-bottom:12px;border-radius:9px;color:#865715;background:#fff9ec;font-size:13px}
+.gatewayRow{display:grid;grid-template-columns:1.1fr 1fr 30px 1.6fr;align-items:center;gap:16px;padding:12px 19px}
+.gatewayRow+.gatewayRow{border-top:var(--line)}
+.gatewayRow>div{min-width:0;overflow-wrap:anywhere}
+.gatewayRow b,.gatewayRow strong{font-size:14px;font-weight:600}
+.gatewayRow small{display:block;margin-top:3px}
+.pathArrow{font-size:20px;color:#7890af}
+.gatewayRow code{font:13px Consolas,monospace}
+@media(max-width:1080px){
+ .devicePages button{padding-inline:10px;min-width:65px}
+ .exitCards{gap:8px}
+ .exitCard{padding:14px}
+ .exitDetail{display:grid}
+ .gatewayRow{gap:7px;padding:10px 14px}
+}
+.sshEntry{grid-template-columns:minmax(120px,.83fr) 1.2fr 1.39fr auto}
+@media(max-width:1040px){.sshEntry{grid-template-columns:1fr 1.25fr 1.35fr}.sshEntry .netTools{grid-column:1/-1;justify-self:end;max-width:none}}

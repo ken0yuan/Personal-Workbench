@@ -1,0 +1,61 @@
+.machine .accessMode{font-size:12px;color:#526987;font-weight:500;margin:1px 0}
+.monitorPanel .machineInfo{gap:5px}
+.machineInfo button{padding:6px 9px}
+@media(max-width:1120px){.monitorHeading{flex-wrap:wrap}.monitorPanel .machineInfo{flex-wrap:wrap}.machineInfo>div{flex-basis:45%}}
+.monitorPanel .accelerator {padding-block:8px}
+.monitorPanel .track{height:12px}
+.monitorPanel .capacity .track{height:8px}
+.monitorPanel .accelerator{grid-template-columns:.74fr 2.85fr 1.95fr .88fr .57fr .74fr}
+.devicePages,.monitorHeading,.machineInfo,.machine>span,.reading{display:flex;align-items:center}
+.devicePages{background:#edf1f7;padding:4px;gap:3px;border-radius:10px}
+.devicePages button{padding:5px 19px;color:#546882;font-weight:600;min-width:86px}
+.devicePages button[aria-pressed=true]{background:white;color:#185fc9;box-shadow:0 1px 5px #23446a22}
+.monitorHeading{gap:14px;margin-bottom:16px}
+.monitorHeading small{background:#eef4fe;padding:3px 9px;border-radius:7px}
+.live{margin-left:auto;color:#65758c;font-weight:500!important}
+.live:before,.machine small:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor}
+.live.on:before{background:#13a178;box-shadow:0 0 0 3px #ddf6ef}
+.machineTabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(156px,1fr));gap:12px;margin-bottom:16px}
+#network .machine{min-width:0;display:block;padding:13px 15px;border:var(--line);border-radius:12px;box-shadow:0 2px 5px #18274306}
+.machine.selected{background:#f2f7ff;box-shadow:inset 0 0 0 1.5px #3f82ec!important;border-color:transparent!important}
+.machine>span{justify-content:space-between;gap:4px;overflow-wrap:anywhere}
+.machine b{font-size:14px;letter-spacing:.1px}
+.machine.selected b{color:#185cc0}
+#network .machine small{white-space:nowrap;font-weight:500}
+.machine small:before{margin-right:5px;vertical-align:1px}
+#network .up{color:#068064}
+#network .down{color:#a45628}
+.machine .model{margin:8px 0 1px;font-weight:500;color:#3a506e}
+.machine .checked{font-size:11.5px;color:#78899f;font-weight:400}
+.monitorPanel{border:var(--line);border-radius:13px;box-shadow:0 4px 12px #16294206;overflow:hidden}
+.machineInfo{gap:10px;padding:14px 19px}
+.machineInfo>div{margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.machineInfo b{font-size:16px}
+.machineInfo small{display:block}
+.machineInfo>small,.machineInfo button{white-space:nowrap}
+.accelerator{display:grid;grid-template-columns:.74fr 2.85fr 1.95fr .88fr .57fr .52fr;gap:21px;align-items:center;border-top:1px solid #ebeff5;margin:0 20px;padding:9px 0;font-size:13px;line-height:1.4}
+.accelerator.colheads{background:#f5f8fc;margin:0;padding:8px 20px;color:#60728b;font-size:12px}
+.reading{gap:12px;white-space:nowrap}
+.reading>span:last-child{width:88px;text-align:right}
+.util>span:last-child{width:35px}
+.track{display:block;flex:1;height:10px;border-radius:4px;background:#eaf0f9;overflow:hidden}
+.track i{display:block;background:#387eee;height:100%;border-radius:4px;min-width:2px}
+.track i[style="width:0%"]{min-width:0}
+.track.green{background:#e0f3ef}
+.track.green i{background:#11a78b}
+.track.amber i{background:#e9a531}
+.track.red i{background:#e0613d}
+.track.missing{background:repeating-linear-gradient(135deg,#e6ebf1,#e6ebf1 3px,#f5f7fa 3px,#f5f7fa 6px)}
+.bad{color:#bc4922}
+.capacities{border-top:var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));margin-top:6px;padding:15px 5px 9px;row-gap:16px}
+.capacity{border-right:var(--line);padding:0 15px;min-width:0}
+.capacity:last-child{border:none}
+.capacity>span:first-child{font-size:12px;color:#576b86}
+.capacity b{display:block;font-size:15px;margin:3px 0 8px}
+.capacity .track{height:7px;margin-bottom:5px}
+#network .capacity small,.meterFoot{font-size:11.5px}
+.meterFoot{padding:2px 20px 13px;color:#78879c;overflow-wrap:anywhere}
+.deviceWarning,.hwWait{margin:3px 19px 17px;padding:11px 14px;background:#fff3e7;color:#984b1a;border-radius:8px}
+.hwWait{background:#eff6ff;color:#295b9c}
+@media(max-width:1110px){.machineTabs{gap:8px}#network .machine{padding:10px}.machine b{font-size:13px}.accelerator{gap:10px}.capacity{padding:0 9px}.capacity b{font-size:13px}.machineInfo b{font-size:14px}.machineInfo>small{display:none}}
+

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "gitpulse-network": {
+      "type": "stdio",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        ".\\skills\\gitpulse\\network.cmd",
+        "serve"
+      ],
+      "cwd": "./"
+    }
+  }
+}

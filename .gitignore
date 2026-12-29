@@ -1,0 +1,41 @@
+# Local application state and credentials
+.env
+.env.*
+*.log
+*.local.json
+*.ini
+*.sqlite*
+*.db
+*.pem
+*.cer
+*.crt
+*.key
+*.p12
+*.pfx
+*.ppk
+*.kdbx
+*.ovpn
+.ssh/
+profiles/
+secrets/
+credentials.json
+settings.local.json
+/work/
+/outputs/
+/data/
+/screenshots/
+
+# Editors and Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Keep the corresponding source archive for the packaged engine
+*.zip
+!plugins/gitpulse/company-engine/source.zip

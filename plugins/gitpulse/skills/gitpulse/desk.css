@@ -1,0 +1,86 @@
+:root{--edge:#dce4ee;--line:1px solid var(--edge);--ink:#162942;--muted:#64758e;--blue:#1764df;--bg:#f6f8fc}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;display:flex;height:100vh;font-variant-numeric:tabular-nums}
+aside{width:210px;background:var(--bg);border-right:var(--line);display:flex;flex-direction:column;padding:0 12px;flex:none}
+.brand,button,header,label,#crumb,.cap,.head,.acct,.platform,.row1,.summary{display:flex;align-items:center;gap:9px}
+.brand{height:78px;flex:none;font-size:18px;font-weight:650;padding-left:10px;gap:11px}
+.brand img{width:32px}
+#sites{display:flex;padding:3px;background:#e7edf6;border-radius:10px;margin:0 0 19px;flex:none}
+#sites button{height:35px;justify-content:center;margin:0;padding:0 5px;font-weight:600;color:#526580;gap:6px;font-size:13px}
+#sites button.on{background:white;color:#135fcb;box-shadow:0 1px 5px #1b396421}
+#sites button.on:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+#repoTitle{font-weight:600;color:#4c627f}
+#conn button{height:42px}
+#conn small{max-width:95px}
+.welcome{padding:52px 20px;text-align:center}
+.welcome button{margin:18px auto 0}
+button,select,input{font:inherit;color:inherit;background:none;border:none;outline:none}
+button,select,a,tbody tr[data-url],.ticketPanel{cursor:pointer}
+button{padding:8px 12px;justify-content:center;border-radius:7px;text-align:left}
+button:hover,.ticketPanel:hover,tbody tr[data-url]:hover{background:#f2f7ff}
+button:focus-visible,select:focus-visible,label:focus-within{outline:2px solid #7fb0ff}
+aside button{justify-content:flex-start;width:100%;margin-bottom:4px;gap:12px;height:40px}
+aside button:hover{background:#ecf0f8}
+aside button svg,small,#crumb,.counts,.cap,.muted{color:var(--muted)}
+aside button.on{background:#e3edff;color:var(--blue);font-weight:600}
+.on svg,.on,.link{color:var(--blue)}
+em{font:12px/20px "Segoe UI";font-style:normal;color:#57667d;background:#e9eef5;min-width:21px;text-align:center;padding:0 6px;border-radius:10px}
+aside em,.push{margin-left:auto}
+.on em{background:#e6efff;color:var(--blue)}
+aside .on em{background:white}
+.cap{font-size:12px;padding:19px 12px 9px;border-top:var(--line);margin-top:14px}
+#repos{flex:1;overflow:auto}
+#repos button{font-size:13px;gap:9px;height:35px}
+.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+svg{flex:none}
+footer{border-top:var(--line);padding:13px 0}
+footer button{font-size:13px;height:33px;margin:0;gap:7px}
+footer small{max-width:102px}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{height:60px;flex:none;border-bottom:var(--line);padding:0 28px;font-size:13px}
+#crumb b{color:var(--ink);font-weight:500}
+label{margin-left:auto;padding:5px 9px;border-radius:7px;border:var(--line);background:#fafbfe;color:var(--muted)}
+input{width:164px;color:var(--ink)}
+kbd{font:11px "Segoe UI";border:var(--line);border-radius:4px;background:white;padding:0 5px}
+#sync{color:#435878;min-width:85px}
+section{padding:25px clamp(24px,2.35vw,40px);overflow:auto;flex:1}
+h1{font-size:23px;margin:0;letter-spacing:-.5px}
+.head{justify-content:space-between}
+.summary{font-size:12px;min-height:22px;color:var(--muted);margin:6px 0 20px;gap:12px;flex-wrap:wrap}
+select,.outline{border:var(--line);border-radius:7px;padding:6px 10px;font-size:13px;background:white}
+select{padding:5px 8px}
+.counts{gap:12px;row-gap:5px}
+.counts a{font-size:12px;gap:5px}
+.ticketPanel{padding:16px 18px}
+.ticketPanel.selected{border-color:#8fb9ff}
+.stripe{background:#f0f3f8;margin:15px 0 12px}
+.draft,.team_mention{--tone:#5585e9;--shade:#edf3ff;--text:#2352ab}
+.mention,.review_requested{--tone:#df6947;--shade:#fff0ea;--text:#b33b1e}
+.tabs{display:flex;gap:20px}
+.tabs button{padding:8px 1px 11px;border-radius:0;border-bottom:2px solid transparent;font-size:13px}
+.tabs button.on{border-color:var(--blue);font-weight:600}
+#data{font-size:13px}
+.box{border:var(--line);border-radius:10px;overflow:hidden}
+table{width:100%;table-layout:fixed;border-collapse:collapse}
+th,td{text-align:left;padding:13px 12px}
+th{font-size:12px;background:var(--bg);color:#52647e;font-weight:500}
+th:first-child,td:first-child{padding-left:18px}
+td{border-top:1px solid #e8edf4}
+td:nth-child(3),td:nth-child(4){color:#52647e;font-size:12px}
+td small{display:block;font-size:11px;margin-top:3px}
+.row1{font-weight:600;gap:8px}
+.number{color:#486284;font-weight:500;flex:none}
+.ticketStatus{display:inline-flex;align-items:center;gap:6px;border-radius:18px;background:var(--shade,#eef3fb);color:var(--text,#486184);padding:3px 9px;font-size:12px;white-space:nowrap}
+i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tone,#91a1b8);flex:none}
+i.good{background:#1aa476}i.bad{background:#df962a}i.blue{background:#2875eb}
+.zero{text-align:center;padding:43px;color:var(--muted)}
+.zero b{display:block;color:var(--ink);margin:8px}
+.acct{padding:21px;flex-wrap:wrap;margin-bottom:16px}
+.acct strong{font-size:17px}
+.acct code{display:block;background:var(--bg);padding:11px;border-radius:6px;width:100%;word-break:break-all}
+.primary{background:#1764df;color:white}
+.primary:hover{background:#0e50b8}
+.note{font-size:12px;color:#965506}
+[hidden]{display:none!important}
+::-webkit-scrollbar{width:7px}::-webkit-scrollbar-thumb{background:#ccd6e5;border-radius:12px}
+@media(max-width:1090px){aside{width:182px}.tabs{gap:12px}.ticketPanel{padding:13px}.counts{gap:8px}td,th{padding:11px 7px}header{padding:0 19px}}

@@ -1,0 +1,17 @@
+{
+  "name": "gitpulse-local",
+  "plugins": [
+    {
+      "name": "gitpulse",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gitpulse"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
